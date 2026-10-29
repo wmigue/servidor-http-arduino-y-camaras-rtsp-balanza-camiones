@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Control de baliza | Sistema de pesaje</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <!-- CONTROL DE BALIZA -->
+
+      <main class="panel">
+        <h1 id="titulo">Control de baliza</h1>
+        <p class="descripcion" id="descripcion">Sistema de pesaje</p>
+
+        <div class="indicador">
+          <div class="luz" id="luz" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path
+                d="M22 43V29a10 10 0 0 1 20 0v14"
+                stroke="currentColor"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M17 44h30v5H17z"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M32 7v6M13 15l5 5M51 15l-5 5M7 31h6M57 31h-6"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="estado" id="estado" role="status" aria-live="polite">
+          Estado: sin comprobar
+        </div>
+
+        <button
+          class="boton encender"
+          id="boton"
+          type="button"
+          onclick="controlarBaliza()"
+        >
+          <svg
+            id="iconoBoton"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="16"
+              cy="16"
+              r="6"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+            <path
+              d="M16 3v3M16 26v3M3 16h3M26 16h3M7 7l2 2M23 23l2 2M25 7l-2 2M9 23l-2 2"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <span id="textoBoton">ENCENDER</span>
+
+          <svg
+            class="flecha"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 12h15M13 5l7 7-7 7"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <div class="separador"></div>
+
+        <section class="instrucciones">
+          <h2>INSTRUCCIONES</h2>
+
+          <div class="paso">
+            <span class="numero">1</span>
+            <p>
+              <strong>Encender:</strong> indica al camionero que
+              <strong>SUBA</strong> a la rampa. (Mantener la baliza encendida
+              durante el pesaje.)
+            </p>
+          </div>
+
+          <div class="paso">
+            <span class="numero">2</span>
+            <p>
+              <strong>Apagar:</strong> indica al camionero que
+              <strong>BAJE</strong> de la rampa.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <!-- CÁMARA DE SEGURIDAD -->
+
+      <section class="panel-camara">
+        <div class="cabecera-camara">
+          <div>
+            <h2 class="titulo-camara">Cámara de seguridad</h2>
+            <p class="subtitulo-camara">Monitoreo de la zona de pesaje</p>
+          </div>
+
+          <div class="estado-camara">
+            <span class="punto-camara cargando" id="puntoCamara"></span>
+            <span id="estadoCamara">CARGANDO</span>
+          </div>
+        </div>
+
+        <div class="video-camara" id="contenedorVideo">
+          <div class="sin-video" id="sinVideo">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="14"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="3"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M7 5l1.5-2h7L17 5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <strong>Cargando cámara...</strong>
+            <span>Conectando con el sistema de video.</span>
+          </div>
+        </div>
+
+        <div class="video-camara" id="contenedorVideo2">
+          <div class="sin-video" id="sinVideo2">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="14"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="3"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M7 5l1.5-2h7L17 5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <strong>Cargando cámara...</strong>
+            <span>Conectando con el sistema de video.</span>
+          </div>
+        </div>
+
+        <div class="pie-camara">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle
+              cx="12"
+              cy="12"
+              r="9"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M12 11v5M12 8h.01"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span id="detalleCamara">Esperando la imagen en vivo...</span>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
