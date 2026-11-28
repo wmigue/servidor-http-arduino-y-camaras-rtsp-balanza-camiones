@@ -5,9 +5,6 @@ const ARDUINO = "http://192.168.4.113";
 const URL_MEDIAMTX = "http://127.0.0.1:8888/vigi?controls=false";
 const URL_MEDIAMTX2 = "http://127.0.0.1:8888/vigi2?controls=false";
 
-// const URL_MEDIAMTX = "http://127.0.0.1:8888/frente?controls=false";
-// const URL_MEDIAMTX2 = "http://127.0.0.1:8888/frente?controls=false";
-
 const boton = document.getElementById("boton");
 const textoBoton = document.getElementById("textoBoton");
 const iconoBoton = document.getElementById("iconoBoton");
