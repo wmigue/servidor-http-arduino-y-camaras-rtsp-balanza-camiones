@@ -2,8 +2,6 @@
 
 # 🚀 Servidor HTTP Arduino y camaras RTSP navegador
 
----
-
 </div>
 
 ![alt text](images_readme/README/image-1.png)
