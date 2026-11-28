@@ -22,3 +22,7 @@
 ![alt text](images_readme/README/image-3.png)
 
 ---
+
+> en la carpeta /scripts hay 2 automatizaciones para levantar mediamax (deco rtsp para navegador) y otro para abrir con un click el sistema.
+
+---
